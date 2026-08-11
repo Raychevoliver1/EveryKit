@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" noindex={true}>
+  <section class="section container notfound">
+    <p class="eyebrow">404</p>
+    <h1>That page has come off its mount.</h1>
+    <p class="lead">
+      We couldn't find the page you were after. It may have moved, or never
+      existed. Here's the way back.
+    </p>
+    <div class="notfound__actions">
+      <a href="/" class="btn btn--primary">Home</a>
+      <a href="/guides/" class="btn btn--ghost">Guides</a>
+      <a href="/kits/" class="btn btn--ghost">Kits</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    max-width: 52ch;
+    padding-block: var(--space-7);
+  }
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Everykit — Action Camera & Drone Accessories, UK">
+  <rect width="1200" height="630" fill="#f7f5f1"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#b4531f"/>
+  <g transform="translate(90 96)">
+    <rect x="0" y="0" width="46" height="46" rx="11" fill="#17181b"/>
+    <rect x="13" y="13" width="20" height="20" rx="6" fill="#b4531f"/>
+    <text x="66" y="34" font-family="Georgia, serif" font-size="40" font-weight="600" fill="#17181b">Everykit</text>
+  </g>
+  <text x="90" y="300" font-family="Georgia, serif" font-size="76" font-weight="600" fill="#17181b">Kits built for</text>
+  <text x="90" y="386" font-family="Georgia, serif" font-size="76" font-weight="600" fill="#17181b">your sport.</text>
+  <text x="90" y="470" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#3d3f45">Filters, mounts and power for GoPro, Insta360 and DJI.</text>
+  <text x="90" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="3" fill="#8f3f16">ACTION CAMERA &#183; DRONE &#183; PEV ACCESSORIES &#183; UK</text>
+</svg>

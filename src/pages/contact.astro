@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Everykit — fitment questions, corrections, and trade enquiries from distributors and brands. UK-based action-camera accessory specialist."
+>
+  <section class="section container">
+    <div class="contact-grid">
+      <div class="contact-main">
+        <p class="eyebrow">Contact</p>
+        <h1>Ask us anything about fit.</h1>
+        <p class="lead">
+          Not sure which filter fits your camera, or which mount suits your
+          sport? That's exactly what we're here for. Email us and you'll get a
+          straight answer from someone who knows the gear — not a chatbot and not
+          a sales pitch.
+        </p>
+
+        <div class="contact-card">
+          <p class="eyebrow">Email</p>
+          <a href={`mailto:${site.email}`} class="contact-email">{site.email}</a>
+          <p class="contact-hint">
+            Include your exact camera model (check <em>Preferences → About</em> on
+            the camera) and what you're shooting, and we can be specific.
+          </p>
+        </div>
+
+        <ul class="contact-reasons">
+          <li>
+            <h3>Fitment help</h3>
+            <p>
+              Tell us your model; we'll tell you what fits — filters, batteries,
+              mounts and cases.
+            </p>
+          </li>
+          <li>
+            <h3>Kit questions</h3>
+            <p>
+              Want to know what's in a kit, or when it goes live? Ask and we'll
+              let you know.
+            </p>
+          </li>
+          <li>
+            <h3>Corrections</h3>
+            <p>
+              Spotted an error in a guide, or a new model that's shifted a
+              fitment detail? We'll fix it.
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="trade-note">
+        <p class="eyebrow">Trade &amp; suppliers</p>
+        <h2>Distributors and brands</h2>
+        <p>
+          Everykit is an accessory-focused reseller applying for authorised
+          dealer accounts. If you're a distributor or brand assessing an
+          application, our <a href="/kits/">kit concepts</a> and
+          <a href="/guides/">buying guides</a> show how we position products by
+          use-case and fitment.
+        </p>
+        <p>
+          For trade enquiries, email
+          <a href={`mailto:${site.email}`}>{site.email}</a> with your company
+          name and we'll come back to you.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+  }
+  @media (min-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: var(--space-6);
+    }
+    .trade-note {
+      position: sticky;
+      top: 90px;
+    }
+  }
+
+  .contact-main h1 {
+    max-width: 16ch;
+  }
+  .contact-main .lead {
+    max-width: 52ch;
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-card {
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper-raised);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-5);
+  }
+  .contact-email {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    font-weight: 550;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .contact-email:hover {
+    color: var(--accent-deep);
+  }
+  .contact-hint {
+    margin: var(--space-2) 0 0;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .contact-reasons {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .contact-reasons h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.25rem;
+  }
+  .contact-reasons p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  .trade-note {
+    padding: var(--space-4);
+    background: var(--accent-tint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .trade-note h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-2);
+  }
+  .trade-note p {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+  .trade-note p:last-child {
+    margin-bottom: 0;
+  }
+</style>

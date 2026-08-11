@@ -1,0 +1,42 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  /** Pass false to suppress the " — Everykit …" suffix (e.g. home page). */
+  suffix?: boolean;
+}
+
+const { title, description, image, noindex, type, suffix = true } = Astro.props;
+const fullTitle = suffix
+  ? `${title} — ${site.name} | ${site.region}`
+  : title;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <BaseHead
+      title={fullTitle}
+      description={description}
+      image={image}
+      noindex={noindex}
+      type={type}
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

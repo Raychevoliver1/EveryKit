@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const kits = await getCollection('kits', ({ data }) => !data.draft);
+  return kits.map((kit) => ({ params: { slug: kit.id }, props: { kit } }));
+}) satisfies GetStaticPaths;
+
+const { kit } = Astro.props;
+const { Content } = await render(kit);
+const { title, activity, description, contents, bestFor } = kit.data;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="section container">
+    <div class="kit-head">
+      <p class="eyebrow">
+        <a href="/kits/">Kits</a> &nbsp;/&nbsp; {activity}
+      </p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      {
+        bestFor && (
+          <p class="best-for">
+            <strong>Best for:</strong> {bestFor}
+          </p>
+        )
+      }
+    </div>
+
+    <div class="kit-body">
+      <div class="kit-contents">
+        <h2>What's in the kit</h2>
+        <ol class="contents-list">
+          {
+            contents.map((item) => (
+              <li>
+                <h3>{item.part}</h3>
+                <p>{item.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="kit-status">
+          <p class="eyebrow">Availability</p>
+          <p>
+            Everykit is in the process of onboarding authorised suppliers, so
+            kits aren't on sale yet. These pages set out exactly what each kit
+            contains and why. Want to know when the {activity} kit goes live, or
+            need help matching parts to your camera in the meantime?{' '}
+            <a href="/contact/">Get in touch</a>.
+          </p>
+        </div>
+      </div>
+
+      <aside class="kit-media">
+        <div class="photo-frame">
+          <span>{activity} kit — shot in hand</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="kit-why prose">
+      <Content />
+    </div>
+
+    <div class="kit-foot">
+      <a href="/kits/" class="btn btn--ghost">← All kits</a>
+      <a href="/guides/" class="btn btn--primary">Read the buying guides</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .kit-head {
+    max-width: var(--maxw-prose);
+    margin-bottom: var(--space-5);
+  }
+  .eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .eyebrow a:hover {
+    text-decoration: underline;
+  }
+  .best-for {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .kit-body {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  @media (min-width: 860px) {
+    .kit-body {
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: var(--space-5);
+      align-items: start;
+    }
+    .kit-media {
+      position: sticky;
+      top: 90px;
+    }
+  }
+
+  .contents-list {
+    list-style: none;
+    counter-reset: part;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+  }
+  .contents-list li {
+    counter-increment: part;
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-3);
+  }
+  .contents-list li::before {
+    content: counter(part, decimal-leading-zero);
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--accent-deep);
+    font-weight: 600;
+    padding-top: 0.1rem;
+  }
+  .contents-list h3 {
+    margin: 0 0 0.25rem;
+    grid-column: 2;
+  }
+  .contents-list p {
+    margin: 0;
+    grid-column: 2;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  .kit-status {
+    margin-top: var(--space-4);
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+  .kit-status p:last-child {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .kit-why {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .kit-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    max-width: var(--maxw-prose);
+    margin-inline: auto;
+  }
+</style>

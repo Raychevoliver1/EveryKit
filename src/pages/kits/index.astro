@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const kits = (await getCollection('kits', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Kits"
+  description="Curated action-camera accessory kits by sport — motorbike, diving, mountain biking, e-skate and vlogging. Matched mount, filter, power and case, checked to fit."
+>
+  <section class="section container">
+    <div class="page-head">
+      <p class="eyebrow">Kits</p>
+      <h1>Accessory kits, built by activity.</h1>
+      <p class="lead">
+        Each kit is a matched set — the mount, filter, power and protection that
+        suit one sport — assembled so the parts work together and fit your exact
+        camera. Pick your activity and see what actually goes in it, and why.
+      </p>
+    </div>
+
+    <div class="grid grid--2 kit-grid">
+      {
+        kits.map((kit) => (
+          <a href={`/kits/${kit.id}/`} class="card kit-card">
+            <span class="chip">{kit.data.activity}</span>
+            <h2>{kit.data.title}</h2>
+            <p>{kit.data.summary}</p>
+            <ul class="kit-card__parts">
+              {kit.data.contents.slice(0, 3).map((c) => (
+                <li>{c.part}</li>
+              ))}
+              {kit.data.contents.length > 3 && (
+                <li class="more">+ {kit.data.contents.length - 3} more</li>
+              )}
+            </ul>
+            <span class="card__foot">See the full kit →</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <aside class="supplier-note">
+      <p class="eyebrow">A note for suppliers &amp; distributors</p>
+      <p>
+        These kit pages double as our product thinking. They show how we frame
+        accessories by use-case and fitment rather than dumping SKUs — the
+        approach that raises basket size, sidesteps price-comparison, and helps a
+        buyer who doesn't yet know what they need. If you're a distributor or
+        brand assessing a reseller application, our <a href="/about/">About</a>
+        page and <a href="/guides/">buying guides</a> show the rest.
+      </p>
+    </aside>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 60ch;
+    margin-bottom: var(--space-5);
+  }
+  .kit-grid {
+    align-items: stretch;
+  }
+  .kit-card h2 {
+    font-size: 1.5rem;
+    margin: var(--space-1) 0 var(--space-2);
+  }
+  .kit-card__parts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .kit-card__parts li {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .kit-card__parts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .kit-card__parts li.more {
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+  .kit-card__parts li.more::before {
+    background: var(--line-strong);
+  }
+
+  .supplier-note {
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    background: var(--accent-tint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    max-width: 70ch;
+  }
+  .supplier-note p:last-child {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+</style>

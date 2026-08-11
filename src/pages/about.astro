@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config';
+---
+
+<BaseLayout
+  title="About"
+  description="Who runs Everykit and why — an independent UK action-camera accessory specialist building matched kits by sport, competing on expertise and fitment rather than price."
+>
+  <section class="section container">
+    <div class="about-head">
+      <p class="eyebrow">About</p>
+      <h1>An independent accessory specialist, based in the UK.</h1>
+      <p class="lead">
+        Everykit exists because buying action-camera accessories is needlessly
+        confusing. The right filter, the right mount, the right battery for your
+        exact camera and your actual sport — it's knowable, but nobody lays it
+        out. We do, and then we build the matched kit so you don't have to.
+      </p>
+    </div>
+
+    <div class="about-body prose">
+      <h2>Why kits, not a wall of SKUs</h2>
+      <p>
+        Search for a GoPro filter and you'll get thousands of near-identical
+        listings, half of which won't fit your model, none of which tell you
+        which one you actually need. That's the problem. An accessory only helps
+        if it suits the light, the sport and the camera — three things a price-
+        sorted grid of parts can't tell you.
+      </p>
+      <p>
+        So we start from the activity. A motorbike rider needs a chin mount, an
+        ND filter to stop the wheels strobing, a wind fix and a day's power. A
+        diver needs depth-matched colour correction and something that floats.
+        We assemble those as matched sets, check the fitment, and leave out the
+        parts you'd never use. That's the whole idea, and it's where the name
+        comes from.
+      </p>
+
+      <h2>What we sell — and what we don't</h2>
+      <p>
+        We're an accessory specialist: filters, mounts, batteries, cases, storage
+        and audio for action cameras, drones and personal electric vehicles. We
+        <strong>don't</strong> sell the cameras or drones themselves — those are
+        gatekept, low-margin and price-controlled, and there's no expertise to add
+        by reselling them. The accessories are where knowing your stuff actually
+        helps a buyer, so that's where we focus.
+      </p>
+
+      <h2>How we compete</h2>
+      <p>
+        On expertise, not price — never on price. Getting fitment right, matching
+        gear to the sport, and writing guides that answer the real question
+        instead of chasing a sale: that's the value. If all you want is the
+        cheapest possible part and you already know exactly what fits, there are
+        bigger marketplaces for that. If you want the <em>right</em> gear the
+        first time, that's us.
+      </p>
+
+      <h2>Where we are now</h2>
+      <p>
+        Everykit is early. We're building the content and the kit concepts while
+        onboarding authorised suppliers, which means the site isn't a live shop
+        yet — the <a href="/kits/">kit pages</a> set out what each kit contains,
+        and the <a href="/guides/">guides</a> are growing steadily, starting with
+        GoPro. When suppliers are in place and stock is real, buying goes live
+        here. Until then, the expertise is already on offer — if you're stuck on
+        fitment, <a href="/contact/">just ask</a>.
+      </p>
+
+      <h2>Get in touch</h2>
+      <p>
+        Questions, corrections, or a fitment you can't figure out — email
+        <a href={`mailto:${site.email}`}>{site.email}</a> or use the
+        <a href="/contact/">contact page</a>. If you're a distributor or brand,
+        there's a note for you there too.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-head {
+    max-width: 60ch;
+    margin-bottom: var(--space-5);
+  }
+  .about-body {
+    margin-inline: 0;
+  }
+</style>

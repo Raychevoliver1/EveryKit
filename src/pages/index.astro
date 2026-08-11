@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, categories } from '../config';
+import { getCollection } from 'astro:content';
+
+const kits = (await getCollection('kits', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const guides = (await getCollection('guides', ({ data }) => !data.draft))
+  .sort((a, b) => +b.data.published - +a.data.published)
+  .slice(0, 3);
+
+const title = `${site.name} — ${site.tagline} | ${site.region}`;
+---
+
+<BaseLayout title={title} suffix={false} description={site.description}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Action camera · Drone · PEV accessories · {site.region}</p>
+      <h1>Kits built for your sport,<br />not a wall of SKUs.</h1>
+      <p class="lead hero__lead">{site.strapline}</p>
+      <div class="hero__actions">
+        <a href="/kits/" class="btn btn--primary">See the kits</a>
+        <a href="/guides/" class="btn btn--ghost">Read the guides</a>
+      </div>
+      <p class="hero__note">
+        Filters, mounts, power, cases and audio — matched by activity and checked
+        to fit. We don't sell the cameras or drones; we make the gear around them
+        make sense.
+      </p>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- The concept -->
+  <section class="section container">
+    <div class="split">
+      <div class="split__text stack">
+        <p class="eyebrow">The idea</p>
+        <h2>One matched set, not a decision tree.</h2>
+        <p class="lead">
+          Most accessory shops hand you a wall of individual parts and leave you
+          to work out what fits and what you actually need. We start from the
+          activity instead.
+        </p>
+        <p>
+          A motorbike kit. A diving kit. An MTB kit. Each one a matched set — the
+          right mount, the right filter for the light, power sized to how long
+          that sport keeps you out, and the fit checked against your exact
+          camera. You get the parts that work together, and none of the ones you'd
+          never use.
+        </p>
+        <p>
+          <a href="/kits/">Browse the activity kits →</a>
+        </p>
+      </div>
+      <div class="split__media">
+        <div class="photo-frame photo-frame--wide">
+          <span>Kit photography — shot in hand</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section--tight container">
+    <p class="eyebrow">What we curate</p>
+    <h2>Five categories, chosen with expertise.</h2>
+    <div class="grid grid--3 cat-grid">
+      {
+        categories.map((cat) => (
+          <div class="card">
+            <h3>{cat.name}</h3>
+            <p>{cat.blurb}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Featured kits -->
+  <section class="section container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Kits</p>
+        <h2>Start with your sport.</h2>
+      </div>
+      <a href="/kits/" class="btn btn--ghost">All kits</a>
+    </div>
+    <div class="grid grid--3">
+      {
+        kits.slice(0, 3).map((kit) => (
+          <a href={`/kits/${kit.id}/`} class="card">
+            <span class="chip">{kit.data.activity}</span>
+            <h3>{kit.data.title}</h3>
+            <p>{kit.data.summary}</p>
+            <span class="card__foot">See what's in it →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Guides -->
+  <section class="section container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Guides</p>
+        <h2>Get the fit right the first time.</h2>
+      </div>
+      <a href="/guides/" class="btn btn--ghost">All guides</a>
+    </div>
+    <p class="lead section-intro">
+      Plain-English buying guides on filters, mounts, power and fitment — the
+      details that decide whether an accessory helps or ends up in a drawer.
+    </p>
+    <div class="grid grid--3">
+      {
+        guides.map((guide) => (
+          <a href={`/guides/${guide.id}/`} class="card">
+            <span class="chip">{guide.data.category}</span>
+            <h3>{guide.data.title}</h3>
+            <p>{guide.data.description}</p>
+            <span class="card__foot">Read the guide →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Positioning close -->
+  <section class="section">
+    <div class="container closer">
+      <p class="eyebrow">Why Everykit</p>
+      <h2>We compete on expertise. Never on price.</h2>
+      <p class="lead">
+        Getting fitment right — which filter fits which model, which mount suits
+        which sport — is the value. That's what a wall of cheap listings can't
+        give you, and it's the whole reason we build kits instead.
+      </p>
+      <a href="/about/" class="btn btn--primary">About Everykit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem);
+  }
+  .hero h1 {
+    max-width: 16ch;
+  }
+  .hero__lead {
+    max-width: 46ch;
+    margin-bottom: var(--space-4);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .hero__note {
+    max-width: 54ch;
+    color: var(--ink-muted);
+    font-size: 0.98rem;
+    margin: 0;
+  }
+
+  .split {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .split {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: var(--space-6);
+    }
+  }
+  .cat-grid {
+    margin-top: var(--space-4);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .section-head h2 {
+    margin-bottom: 0;
+  }
+  .section-intro {
+    max-width: 60ch;
+    margin-top: -0.5rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .closer {
+    max-width: 56ch;
+  }
+  .closer h2 {
+    margin-bottom: var(--space-3);
+  }
+  .closer .lead {
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 520px) {
+    .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
+  (a, b) => +b.data.published - +a.data.published,
+);
+
+const [featured, ...rest] = guides;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Guides"
+  description="Buying guides for action-camera accessories — ND filters, mounts, batteries, storage and fitment for GoPro and more. Plain English, fitment done right."
+>
+  <section class="section container">
+    <div class="page-head">
+      <p class="eyebrow">Guides</p>
+      <h1>Buying guides that get the fit right.</h1>
+      <p class="lead">
+        The details that decide whether an accessory helps or ends up in a
+        drawer — which filter for the light, which mount for the sport, which
+        battery and card for a full day. We're starting with GoPro and owning it
+        properly before we widen out.
+      </p>
+    </div>
+
+    {
+      featured && (
+        <a href={`/guides/${featured.id}/`} class="featured card">
+          <div class="featured__media">
+            <div class="photo-frame photo-frame--wide">
+              <span>{featured.data.category}</span>
+            </div>
+          </div>
+          <div class="featured__text">
+            <div class="guide-tags">
+              <span class="chip">{featured.data.platform}</span>
+              <span class="chip">{featured.data.category}</span>
+            </div>
+            <h2>{featured.data.title}</h2>
+            <p>{featured.data.description}</p>
+            <span class="card__foot">Read the guide →</span>
+          </div>
+        </a>
+      )
+    }
+
+    <ul class="guide-list">
+      {
+        rest.map((guide) => (
+          <li>
+            <a href={`/guides/${guide.id}/`} class="guide-row">
+              <div class="guide-row__main">
+                <div class="guide-tags">
+                  <span class="chip">{guide.data.platform}</span>
+                  <span class="chip">{guide.data.category}</span>
+                </div>
+                <h3>{guide.data.title}</h3>
+                <p>{guide.data.description}</p>
+              </div>
+              <div class="guide-row__meta">
+                <span>{fmt(guide.data.updated ?? guide.data.published)}</span>
+                {guide.data.readingTime && (
+                  <span>{guide.data.readingTime} min</span>
+                )}
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <aside class="guides-note">
+      <p>
+        More guides are added as new camera models land and as we widen beyond
+        GoPro. Spotted something we've got wrong, or want a topic covered?{' '}
+        <a href="/contact/">Tell us</a>.
+      </p>
+    </aside>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 62ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .featured {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: var(--space-5);
+  }
+  @media (min-width: 760px) {
+    .featured {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+  }
+  .featured__media .photo-frame {
+    border: 0;
+    border-radius: 0;
+    height: 100%;
+  }
+  .featured__text {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+  }
+  .featured__text h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin: var(--space-1) 0 var(--space-2);
+  }
+  .featured__text p {
+    margin-bottom: var(--space-3);
+  }
+
+  .guide-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .guide-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .guide-row {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.15s ease;
+  }
+  @media (min-width: 720px) {
+    .guide-row {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-4);
+      align-items: start;
+    }
+  }
+  .guide-row:hover h3 {
+    color: var(--accent-deep);
+  }
+  .guide-row h3 {
+    margin: 0 0 0.4rem;
+    transition: color 0.15s ease;
+  }
+  .guide-row p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    max-width: 62ch;
+  }
+  .guide-row__meta {
+    display: flex;
+    gap: var(--space-2);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  @media (min-width: 720px) {
+    .guide-row__meta {
+      flex-direction: column;
+      text-align: right;
+      gap: 0.2rem;
+    }
+  }
+
+  .guides-note {
+    margin-top: var(--space-5);
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+</style>
